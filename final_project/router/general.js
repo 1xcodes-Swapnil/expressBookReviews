@@ -88,6 +88,19 @@ public_users.get('/title/:title', function (req, res) {
                 });
             });
     });
+    public_users.get('/async/author/:author', async function (req, res) {
+        try {
+            const response = await axios.get(
+                `${BASE_URL}/author/${encodeURIComponent(req.params.author)}`
+            );
+    
+            res.status(200).json(response.data);
+        } catch (error) {
+            res.status(error.response?.status || 500).json({
+                message: "Error retrieving books by author"
+            });
+        }
+    });
     public_users.get('/async/isbn/:isbn', async function (req, res) {
         try {
             const response = await axios.get(
